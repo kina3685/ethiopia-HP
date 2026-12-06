@@ -1,6 +1,10 @@
 /* Header / Nav */
 .site-header {
-  position: relative;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
 }
 
 .site-nav {
@@ -40,8 +44,14 @@
 }
 
 .site-nav a:hover::after,
-.site-nav a:focus-visible::after {
+.site-nav a:focus-visible::after,
+.site-nav a.is-active::after {
   width: 100%;
+}
+
+.site-nav a.is-active {
+  color: var(--color-primary);
+  font-weight: 700;
 }
 
 .nav-toggle {

@@ -60,6 +60,57 @@
     });
   }
 
+  // 現在表示中のセクションに対応するメニューを強調
+  if (siteNav) {
+    const navLinks = Array.from(siteNav.querySelectorAll('a[href^="#"]'));
+    const navTargets = navLinks
+      .map((link) => ({ link, section: document.querySelector(link.getAttribute("href")) }))
+      .filter((item) => item.section);
+
+    let ticking = false;
+
+    function updateActiveNav() {
+      ticking = false;
+      const threshold = window.innerHeight * 0.4;
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      let current = null;
+
+      if (atBottom) {
+        current = navTargets[navTargets.length - 1];
+      } else {
+        navTargets.forEach((item) => {
+          if (item.section.getBoundingClientRect().top <= threshold) {
+            current = item;
+          }
+        });
+      }
+
+      navTargets.forEach((item) => {
+        const isActive = item === current;
+        item.link.classList.toggle("is-active", isActive);
+        if (isActive) {
+          item.link.setAttribute("aria-current", "true");
+        } else {
+          item.link.removeAttribute("aria-current");
+        }
+      });
+    }
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateActiveNav);
+        }
+      },
+      { passive: true }
+    );
+    window.addEventListener("resize", updateActiveNav);
+    updateActiveNav();
+  }
+
   function createModalController(overlay, closeButton, { onOpen, onClose } = {}) {
     let lastFocusedElement = null;
 
