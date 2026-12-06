@@ -130,3 +130,170 @@
   font-size: 11px;
 }
 
+/* クーポンの利用方法 */
+.coupon-howto {
+  margin-top: 40px;
+  padding: 36px 32px 40px;
+  background: linear-gradient(170deg, var(--color-bg-card), #fdf0dd);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-card);
+  box-shadow: 0 16px 32px rgba(193, 98, 60, 0.12);
+  text-align: center;
+}
+
+.coupon-howto__title {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0 0 40px;
+}
+
+.coupon-howto__title span {
+  color: var(--color-primary);
+  /* 蛍光ペン風の下線 */
+  background: linear-gradient(transparent 62%, rgba(217, 164, 65, 0.45) 62%);
+}
+
+.coupon-howto__steps {
+  display: flex;
+  gap: 44px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.coupon-howto__step {
+  position: relative;
+  flex: 1;
+  padding: 30px 20px 24px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(59, 42, 32, 0.08);
+}
+
+/* ステップ間の大きな矢印（PCの横並び時） */
+.coupon-howto__step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -30px;
+  border-top: 14px solid transparent;
+  border-bottom: 14px solid transparent;
+  border-left: 16px solid var(--color-primary);
+  transform: translateY(-50%);
+}
+
+.coupon-howto__label {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 16px;
+  border-radius: 999px;
+  background: linear-gradient(160deg, var(--color-primary), var(--color-primary-dark));
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.coupon-howto__icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: #fbeadc;
+}
+
+.coupon-howto__icon svg {
+  width: 32px;
+  height: 32px;
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.coupon-howto__head {
+  margin: 0 0 8px;
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.coupon-howto__text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--color-text-soft);
+}
+
+.coupon-howto__text b {
+  color: var(--color-primary-dark);
+}
+
+/* 旅行会社へのボタン */
+.coupon-howto__cta {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 14px 36px;
+  border-radius: 999px;
+  background: linear-gradient(160deg, var(--color-primary), var(--color-primary-dark));
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(193, 98, 60, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.coupon-howto__cta::after {
+  content: "  ›";
+  white-space: pre;
+}
+
+.coupon-howto__cta:hover,
+.coupon-howto__cta:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(193, 98, 60, 0.4);
+}
+
+/* スマホ・タブレットでは縦並び＋下向き矢印 */
+@media (max-width: 900px) {
+  .coupon-howto {
+    padding: 28px 18px 32px;
+  }
+
+  .coupon-howto__title {
+    font-size: 19px;
+  }
+
+  .coupon-howto__title span {
+    display: inline-block;
+  }
+
+  .coupon-howto__steps {
+    flex-direction: column;
+    gap: 56px;
+  }
+
+  .coupon-howto__step:not(:last-child)::after {
+    top: auto;
+    right: auto;
+    bottom: -34px;
+    left: 50%;
+    border-left: 14px solid transparent;
+    border-right: 14px solid transparent;
+    border-top: 16px solid var(--color-primary);
+    border-bottom: none;
+    transform: translateX(-50%);
+  }
+}
