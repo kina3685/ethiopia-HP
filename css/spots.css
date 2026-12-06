@@ -100,8 +100,10 @@
   color: #fff;
 }
 
-/* スクロールでフェードイン（JS が .fade-in を付けたカードだけ適用） */
-.spot-card.fade-in {
+/* スクロールでフェードイン（JS が .fade-in を付けたカードだけ適用）
+   観光名所カードとツアー料金カード（pricing）の両方で使う */
+.spot-card.fade-in,
+.price-card.fade-in {
   /* PCの3列グリッドでは左から順に0.15秒ずつ遅らせる */
   --fade-delay: calc(var(--fade-index, 0) * 0.15s);
   opacity: 0;
@@ -113,14 +115,16 @@
     box-shadow 0.2s ease;
 }
 
-.spot-card.fade-in.is-visible {
+.spot-card.fade-in.is-visible,
+.price-card.fade-in.is-visible {
   opacity: 1;
   translate: 0 0;
 }
 
 /* PC（901px以上）：下から大きく浮き上がり、ズーム＋傾きを戻しながら弾むように登場 */
 @media (min-width: 901px) {
-  .spot-card.fade-in {
+  .spot-card.fade-in,
+  .price-card.fade-in {
     --fade-delay: calc(var(--fade-index, 0) * 0.2s);
     translate: 0 90px;
     scale: 0.8;
@@ -137,7 +141,8 @@
       box-shadow 0.2s ease;
   }
 
-  .spot-card.fade-in.is-visible {
+  .spot-card.fade-in.is-visible,
+  .price-card.fade-in.is-visible {
     translate: 0 0;
     scale: 1;
     rotate: 0deg;
@@ -147,13 +152,15 @@
 
 /* スライダー表示（900px以下）では遅延なし */
 @media (max-width: 900px) {
-  .spot-card.fade-in {
+  .spot-card.fade-in,
+  .price-card.fade-in {
     --fade-delay: 0s;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .spot-card.fade-in {
+  .spot-card.fade-in,
+  .price-card.fade-in {
     opacity: 1;
     translate: none;
     scale: none;

@@ -24,10 +24,13 @@
     });
   }
 
-  // 観光名所カード：画面に入ったらフェードイン
-  const fadeCards = document.querySelectorAll("#spots .spot-card");
+  // 観光名所カード・ツアー料金カード：画面に入ったらフェードイン
+  const fadeGroups = [
+    document.querySelectorAll("#spots .spot-card"),
+    document.querySelectorAll("#pricing .price-card"),
+  ];
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (fadeCards.length && "IntersectionObserver" in window && !reduceMotion) {
+  if ("IntersectionObserver" in window && !reduceMotion) {
     const fadeObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -40,11 +43,13 @@
       { threshold: 0, rootMargin: "0px 0px 40px 0px" }
     );
 
-    fadeCards.forEach((card, index) => {
-      // PCの3列グリッドでは、同じ段のカードが左から順に少しずつ遅れて出る
-      card.style.setProperty("--fade-index", index % 3);
-      card.classList.add("fade-in");
-      fadeObserver.observe(card);
+    fadeGroups.forEach((cards) => {
+      cards.forEach((card, index) => {
+        // PCの3列表示では、同じ段のカードが左から順に少しずつ遅れて出る
+        card.style.setProperty("--fade-index", index % 3);
+        card.classList.add("fade-in");
+        fadeObserver.observe(card);
+      });
     });
   }
 
