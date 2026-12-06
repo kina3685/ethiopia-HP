@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" role="img" aria-labelledby="kamachanLogoTitle">
+  <title id="kamachanLogoTitle">かまちゃんのロゴ</title>
+  <defs>
+    <linearGradient id="kcBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff8ee"/>
+      <stop offset="1" stop-color="#f6e4c8"/>
+    </linearGradient>
+    <linearGradient id="kcRibbon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c1623c"/>
+      <stop offset="1" stop-color="#9b4b2c"/>
+    </linearGradient>
+    <clipPath id="kcInner">
+      <circle cx="200" cy="200" r="175"/>
+    </clipPath>
+  </defs>
+
+  <!-- 背景の円 -->
+  <circle cx="200" cy="200" r="190" fill="url(#kcBg)"/>
+
+  <!-- エチオピア国旗カラーのリング（緑・黄・赤） -->
+  <g fill="none" stroke-width="14" stroke-linecap="round" transform="rotate(-90 200 200)">
+    <circle cx="200" cy="200" r="182" stroke="#006600" stroke-dasharray="370 774" stroke-dashoffset="0"/>
+    <circle cx="200" cy="200" r="182" stroke="#FFD700" stroke-dasharray="370 774" stroke-dashoffset="-381"/>
+    <circle cx="200" cy="200" r="182" stroke="#CC0000" stroke-dasharray="370 774" stroke-dashoffset="-762"/>
+  </g>
+
+  <!-- 飛行機の軌跡（点線）と飛行機 -->
+  <path d="M120 78 C 160 40, 230 36, 268 58" fill="none" stroke="#c1623c" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round" opacity="0.7"/>
+  <g transform="translate(290 70) rotate(28) scale(0.85)" fill="#0033CC">
+    <path d="M-26 0 Q-26 -5 -20 -5 L18 -5 Q28 -5 30 0 Q28 5 18 5 L-20 5 Q-26 5 -26 0 Z"/>
+    <path d="M-2 -4 L-14 -26 L-6 -26 L12 -4 Z"/>
+    <path d="M-2 4 L-14 26 L-6 26 L12 4 Z"/>
+    <path d="M-22 -3 L-28 -14 L-22 -14 L-14 -3 Z"/>
+  </g>
+
+  <g clip-path="url(#kcInner)" stroke-linejoin="round" stroke-linecap="round">
+    <!-- ===== 輪郭（線）レイヤー：腕・体を一体で縁取る ===== -->
+    <!-- 腕と体の形（左腕を描き、右腕は左右反転で使い回す） -->
+    <defs>
+      <!-- 左腕：脇 → 上腕の下側 → ひじ → 前腕 → 手首 → 力こぶ → 肩（三角筋）→ 体へ -->
+      <path id="kcArmL" d="M150 266
+        Q126 268 100 262
+        Q80 258 70 246
+        Q62 236 68 222
+        C72 200 70 186 82 170
+        L106 168
+        C110 184 104 200 100 212
+        C104 190 130 184 140 202
+        C146 196 158 206 156 226
+        Q154 246 150 266
+        Z"/>
+      <!-- 体：首から肩へなだらかに下がる僧帽筋のライン -->
+      <path id="kcTorso" d="M100 300 L104 268 Q108 246 136 238 Q160 230 178 224 L222 224 Q240 230 264 238 Q292 246 296 268 L300 300 Z"/>
+    </defs>
+
+    <!-- ===== 輪郭（線）レイヤー：腕と体を一体で縁取る ===== -->
+    <g fill="none" stroke="#3b2a20" stroke-width="10">
+      <use href="#kcTorso"/>
+      <use href="#kcArmL"/>
+      <use href="#kcArmL" transform="translate(400 0) scale(-1 1)"/>
+    </g>
+
+    <!-- ===== 塗りレイヤー（つなぎ目の線を消す） ===== -->
+    <g fill="#e9b689">
+      <use href="#kcTorso"/>
+      <use href="#kcArmL"/>
+      <use href="#kcArmL" transform="translate(400 0) scale(-1 1)"/>
+    </g>
+
+    <!-- 筋肉の陰影（ひじの内側・肩と力こぶの境目）とハイライト -->
+    <g fill="none" stroke-linecap="round">
+      <g id="kcArmDetailL">
+        <path d="M100 212 Q108 209 115 214" stroke="#b9805a" stroke-width="3.5"/>
+        <path d="M140 204 Q134 218 141 234" stroke="#b9805a" stroke-width="3.5"/>
+        <path d="M110 195 Q121 188 132 194" stroke="#f6d3ad" stroke-width="5"/>
+        <path d="M80 242 Q100 254 128 256" stroke="#d29c70" stroke-width="3"/>
+      </g>
+      <use href="#kcArmDetailL" transform="translate(400 0) scale(-1 1)"/>
+    </g>
+
+    <!-- タンクトップ -->
+    <path d="M150 300 L152 242 Q200 272 248 242 L250 300 Z" fill="#006600" stroke="#3b2a20" stroke-width="5"/>
+    <path d="M152 242 L160 228" stroke="#006600" stroke-width="10"/>
+    <path d="M248 242 L240 228" stroke="#006600" stroke-width="10"/>
+    <!-- 胸筋のライン -->
+    <path d="M172 268 Q186 278 200 272 Q214 278 228 268" fill="none" stroke="#004d00" stroke-width="4"/>
+
+    <!-- 首（太め） -->
+    <path d="M176 200 L176 232 Q200 242 224 232 L224 200 Z" fill="#e9b689" stroke="#3b2a20" stroke-width="5"/>
+
+    <!-- 拳とダンベル -->
+    <g>
+      <rect x="66" y="144" width="64" height="9" rx="4" fill="#5a4636"/>
+      <rect x="58" y="130" width="14" height="38" rx="4" fill="#3b2a20"/>
+      <rect x="124" y="130" width="14" height="38" rx="4" fill="#3b2a20"/>
+      <circle cx="98" cy="152" r="17" fill="#e9b689" stroke="#3b2a20" stroke-width="5"/>
+      <rect x="270" y="144" width="64" height="9" rx="4" fill="#5a4636"/>
+      <rect x="262" y="130" width="14" height="38" rx="4" fill="#3b2a20"/>
+      <rect x="328" y="130" width="14" height="38" rx="4" fill="#3b2a20"/>
+      <circle cx="302" cy="152" r="17" fill="#e9b689" stroke="#3b2a20" stroke-width="5"/>
+    </g>
+  </g>
+
+  <!-- 耳 -->
+  <ellipse cx="148" cy="160" rx="10" ry="14" fill="#e9b689" stroke="#3b2a20" stroke-width="5"/>
+  <ellipse cx="252" cy="160" rx="10" ry="14" fill="#e9b689" stroke="#3b2a20" stroke-width="5"/>
+
+  <!-- 顔（あごがしっかりした四角め） -->
+  <path d="M152 122 Q152 92 200 92 Q248 92 248 122 L248 172 Q248 212 200 214 Q152 212 152 172 Z" fill="#f0c49a" stroke="#3b2a20" stroke-width="5"/>
+
+  <!-- 短髪（クルーカット） -->
+  <path d="M150 140 Q146 84 200 82 Q254 84 250 140 Q248 120 236 112 Q218 104 200 106 Q182 104 164 112 Q152 120 150 140 Z" fill="#2b1d15" stroke="#2b1d15" stroke-width="3"/>
+  <!-- 刈り上げの短い毛先 -->
+  <path d="M170 100 l3 -6 M186 95 l2 -7 M202 94 l1 -7 M218 95 l-1 -7 M232 100 l-2 -6" stroke="#2b1d15" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- 太い眉 -->
+  <path d="M164 138 L188 134" stroke="#2b1d15" stroke-width="8" stroke-linecap="round"/>
+  <path d="M212 134 L236 138" stroke="#2b1d15" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- 目 -->
+  <ellipse cx="177" cy="154" rx="5.5" ry="7" fill="#2b1d15"/>
+  <ellipse cx="223" cy="154" rx="5.5" ry="7" fill="#2b1d15"/>
+  <circle cx="179" cy="151" r="2" fill="#fff"/>
+  <circle cx="225" cy="151" r="2" fill="#fff"/>
+
+  <!-- 鼻 -->
+  <path d="M198 162 Q194 174 202 176" fill="none" stroke="#b9805a" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- ニッと笑う口（歯を見せる） -->
+  <path d="M178 186 Q200 206 222 186 Z" fill="#fff" stroke="#3b2a20" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- 日焼けのほっぺ -->
+  <ellipse cx="164" cy="178" rx="9" ry="5" fill="#d9775f" opacity="0.45"/>
+  <ellipse cx="236" cy="178" rx="9" ry="5" fill="#d9775f" opacity="0.45"/>
+
+  <!-- 名前のリボン -->
+  <path d="M60 288 L92 288 L92 340 L60 340 L74 314 Z" fill="#9b4b2c"/>
+  <path d="M340 288 L308 288 L308 340 L340 340 L326 314 Z" fill="#9b4b2c"/>
+  <rect x="82" y="280" width="236" height="56" rx="10" fill="url(#kcRibbon)"/>
+  <text x="200" y="320" text-anchor="middle" font-family="'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic', sans-serif" font-size="34" font-weight="700" fill="#fbf3e7" letter-spacing="3">かまちゃん</text>
+  <text x="200" y="364" text-anchor="middle" font-family="'Zen Maru Gothic', 'Hiragino Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#5a4636" letter-spacing="3">TRAVEL &amp; WORKOUT</text>
+</svg>

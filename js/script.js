@@ -24,6 +24,52 @@
     });
   }
 
+  // 観光名所カード：900px以下のときだけ Swiper でスライダーにする
+  const spotsSwiperEl = document.getElementById("spotsSwiper");
+  if (spotsSwiperEl && typeof Swiper !== "undefined") {
+    const spotsMedia = window.matchMedia("(max-width: 900px)");
+    let spotsSwiper = null;
+
+    function toggleSpotsSwiper() {
+      if (spotsMedia.matches && !spotsSwiper) {
+        spotsSwiper = new Swiper(spotsSwiperEl, {
+          wrapperClass: "spots-grid",
+          slideClass: "spot-card",
+          slidesPerView: 1.15,
+          spaceBetween: 16,
+          grabCursor: true,
+          a11y: false,
+          pagination: {
+            el: spotsSwiperEl.querySelector(".spots-pagination"),
+            clickable: true,
+          },
+          navigation: {
+            prevEl: spotsSwiperEl.querySelector(".spots-nav--prev"),
+            nextEl: spotsSwiperEl.querySelector(".spots-nav--next"),
+          },
+          breakpoints: {
+            601: { slidesPerView: 2.2, spaceBetween: 24 },
+          },
+        });
+      } else if (!spotsMedia.matches && spotsSwiper) {
+        spotsSwiper.destroy(true, true);
+        spotsSwiper = null;
+      }
+    }
+
+    // Tab キーで画面外のカードにフォーカスしたら、そのカードまでスライドする
+    spotsSwiperEl.addEventListener("focusin", (event) => {
+      if (!spotsSwiper) return;
+      const card = event.target.closest(".spot-card");
+      if (!card) return;
+      const index = spotsSwiper.slides.indexOf(card);
+      if (index >= 0) spotsSwiper.slideTo(index);
+    });
+
+    spotsMedia.addEventListener("change", toggleSpotsSwiper);
+    toggleSpotsSwiper();
+  }
+
   const navToggle = document.getElementById("navToggle");
   const siteNav = document.getElementById("siteNav");
 

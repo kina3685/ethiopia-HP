@@ -72,3 +72,96 @@
   outline: none;
 }
 
+/* Spots swiper（900px以下で JS が Swiper を起動したときだけ適用） */
+.spots-pagination {
+  display: none;
+}
+
+.spots-swiper.swiper-initialized {
+  position: relative;
+  overflow: hidden;
+  /* カードの影・浮き上がりが切れないよう余白を確保 */
+  padding: 10px 4px 0;
+  margin: -10px -4px 0;
+}
+
+.spots-swiper.swiper-initialized .spots-grid {
+  display: flex;
+  gap: 0;
+  box-sizing: content-box;
+}
+
+.spots-swiper.swiper-initialized .spot-card {
+  flex-shrink: 0;
+  height: auto;
+}
+
+.spots-swiper.swiper-initialized .spots-pagination {
+  display: block;
+  position: static;
+  margin-top: 20px;
+  text-align: center;
+}
+
+.spots-pagination .swiper-pagination-bullet {
+  width: 10px;
+  height: 10px;
+  margin: 0 5px;
+  background: var(--color-primary);
+  opacity: 0.3;
+}
+
+.spots-pagination .swiper-pagination-bullet-active {
+  opacity: 1;
+}
+
+/* スライド矢印（Swiper 起動時のみ表示） */
+.spots-nav {
+  display: none;
+}
+
+.spots-swiper.swiper-initialized .spots-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  /* 上余白10px + 画像の高さ267pxの中央 */
+  top: 143px;
+  z-index: 5;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(251, 243, 231, 0.92);
+  box-shadow: 0 4px 12px rgba(59, 42, 32, 0.25);
+  transform: translateY(-50%);
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.spots-nav--prev { left: 10px; }
+.spots-nav--next { right: 10px; }
+
+/* 矢印の「く」の字 */
+.spots-nav::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-top: 3px solid var(--color-primary);
+  border-right: 3px solid var(--color-primary);
+}
+
+.spots-nav--next::before { transform: translateX(-2px) rotate(45deg); }
+.spots-nav--prev::before { transform: translateX(2px) rotate(-135deg); }
+
+.spots-swiper.swiper-initialized .spots-nav:active {
+  transform: translateY(-50%) scale(0.92);
+}
+
+/* 端まで来たら、その方向の矢印を隠す */
+.spots-swiper.swiper-initialized .spots-nav.swiper-button-disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+

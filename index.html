@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/header.css">
 <link rel="stylesheet" href="css/hero.css">
@@ -32,6 +33,7 @@
 <link rel="stylesheet" href="css/modal.css">
 <link rel="stylesheet" href="css/profile.css">
 <link rel="stylesheet" href="css/responsive.css">
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
 <script src="js/script.js" defer></script>
 </head>
 <body>
@@ -85,6 +87,8 @@
 
   <section id="spots" class="section">
     <h2 class="section-title section-title--small">エチオピアの観光名所</h2>
+    <!-- スマホ・タブレット（900px以下）では Swiper のスライダーになる -->
+    <div class="spots-swiper" id="spotsSwiper">
     <div class="spots-grid">
     <!-- 記事1つ目（ハラール&amp;バレ山脈） -->
       <article class="spot-card spot-card--c1r1" tabindex="0" role="button" aria-haspopup="dialog"
@@ -248,6 +252,10 @@
       </article>
       -->
     </div>
+    <button type="button" class="spots-nav spots-nav--prev" aria-label="前の観光名所へ"></button>
+    <button type="button" class="spots-nav spots-nav--next" aria-label="次の観光名所へ"></button>
+    <div class="spots-pagination"></div>
+    </div>
   </section>
 
   <section id="pricing" class="section">
@@ -387,7 +395,7 @@
 <footer id="profile" class="profile-section">
   <h2 class="section-title section-title--small">投稿者のプロフィール</h2>
   <div class="profile-content">
-    <img class="profile-avatar" src="src/assets/images/profile-avatar.svg" alt="投稿者のアバター">
+    <img class="profile-avatar" src="assets/images/kamachan-logo.svg" alt="かまちゃんのロゴ（ダンベルを持つ短髪の男性）">
     <div class="profile-info">
       <p class="profile-name">かまちゃん</p>
       <p>福岡県出身</p>
