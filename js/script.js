@@ -24,6 +24,30 @@
     });
   }
 
+  // 観光名所カード：画面に入ったらフェードイン
+  const fadeCards = document.querySelectorAll("#spots .spot-card");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (fadeCards.length && "IntersectionObserver" in window && !reduceMotion) {
+    const fadeObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          // 画面に入ったら表示、画面から出たら再び隠す（入るたびにアニメーション）
+          entry.target.classList.toggle("is-visible", entry.isIntersecting);
+        });
+      },
+      // threshold 0：スライダーで左右に少しだけ見えているカードも表示する
+      // 下に40px広げて判定：PCでは隠れている間カードが90px下にずれているため、出遅れないようにする
+      { threshold: 0, rootMargin: "0px 0px 40px 0px" }
+    );
+
+    fadeCards.forEach((card, index) => {
+      // PCの3列グリッドでは、同じ段のカードが左から順に少しずつ遅れて出る
+      card.style.setProperty("--fade-index", index % 3);
+      card.classList.add("fade-in");
+      fadeObserver.observe(card);
+    });
+  }
+
   // 観光名所カード：900px以下のときだけ Swiper でスライダーにする
   const spotsSwiperEl = document.getElementById("spotsSwiper");
   if (spotsSwiperEl && typeof Swiper !== "undefined") {
@@ -35,8 +59,10 @@
         spotsSwiper = new Swiper(spotsSwiperEl, {
           wrapperClass: "spots-grid",
           slideClass: "spot-card",
+          // スマホ：表示中のカードを中央に置き、左右に前後のカードを同じ幅だけ見せる
           slidesPerView: 1.15,
           spaceBetween: 16,
+          centeredSlides: true,
           grabCursor: true,
           a11y: false,
           pagination: {
@@ -48,7 +74,8 @@
             nextEl: spotsSwiperEl.querySelector(".spots-nav--next"),
           },
           breakpoints: {
-            601: { slidesPerView: 2.2, spaceBetween: 24 },
+            // タブレット：2枚ちょうどを左右の端にそろえて表示
+            601: { slidesPerView: 2, spaceBetween: 24, centeredSlides: false },
           },
         });
       } else if (!spotsMedia.matches && spotsSwiper) {

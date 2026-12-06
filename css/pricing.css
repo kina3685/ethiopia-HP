@@ -40,6 +40,10 @@
   border-radius: var(--radius-card);
   box-shadow: 0 10px 24px rgba(59, 42, 32, 0.08);
   padding: 32px 28px;
+  /* 「詳しく見る」ボタンをカード下端にそろえるため縦並びのflexにする */
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -48,16 +52,37 @@
   box-shadow: 0 16px 32px rgba(59, 42, 32, 0.16);
 }
 
+.price-card:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+/* クリックでポップアップが開くことを伝える「詳しく見る」ボタン（HTMLの追加なし） */
+.price-card::after {
+  content: "詳しく見る  ›";
+  white-space: pre;
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 7px 18px;
+  border: 1.5px solid var(--color-primary);
+  border-radius: 999px;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.price-card:hover::after,
+.price-card:focus-visible::after {
+  background: var(--color-primary);
+  color: #fff;
+}
+
 .price-card--featured {
   background: linear-gradient(170deg, var(--color-bg-card), #fdf0dd);
   border: 2px solid var(--color-primary);
   box-shadow: 0 16px 32px rgba(193, 98, 60, 0.18);
-  cursor: pointer;
-}
-
-.price-card--featured:focus-visible {
-  outline: 3px solid var(--color-gold);
-  outline-offset: 2px;
 }
 
 .price-card__badge {
@@ -105,7 +130,7 @@
 
 .price-card__features {
   list-style: none;
-  margin: 0;
+  margin: 0 0 24px;
   padding: 0;
 }
 

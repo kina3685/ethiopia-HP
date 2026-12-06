@@ -10,7 +10,6 @@
 .recommend-card {
   display: block;
   flex: 1 1 420px;
-  max-width: 644px;
   background: var(--color-bg-card);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
@@ -51,6 +50,28 @@
   font-weight: 500;
   color: var(--color-text-soft);
   line-height: 1.7;
-  margin: 10px 20px 24px;
+  margin: 10px 20px 16px;
+}
+
+/* クリックで記事ページへ移動することを伝える「記事を読む」ボタン（HTMLの追加なし） */
+.recommend-card::after {
+  content: "記事を読む  ›";
+  white-space: pre;
+  display: inline-block;
+  margin: 0 20px 24px;
+  padding: 8px 20px;
+  border: 1.5px solid var(--color-primary);
+  border-radius: 999px;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.recommend-card:hover::after,
+.recommend-card:focus-visible::after {
+  background: var(--color-primary);
+  color: #fff;
 }
 

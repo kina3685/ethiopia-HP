@@ -14,6 +14,9 @@
 .spot-card--c3r2 { grid-column: 3; grid-row: 2; }
 
 .spot-card {
+  /* 「詳しく見る」ボタンをカード下端にそろえるため縦並びのflexにする */
+  display: flex;
+  flex-direction: column;
   background: var(--color-bg-card);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
@@ -31,6 +34,7 @@
 
 .spot-card h3 {
   display: inline-block;
+  align-self: flex-start;
   font-family: var(--font-heading);
   font-size: 22px;
   font-weight: 700;
@@ -62,7 +66,24 @@
   font-weight: 500;
   color: var(--color-text-soft);
   line-height: 1.7;
-  margin: 10px 20px 24px;
+  margin: 10px 20px 16px;
+}
+
+/* クリックでポップアップが開くことを伝える「詳しく見る」ボタン（HTMLの追加なし） */
+.spot-card::after {
+  content: "詳しく見る  ›";
+  white-space: pre;
+  align-self: flex-start;
+  margin: auto 20px 22px;
+  padding: 7px 18px;
+  border: 1.5px solid var(--color-primary);
+  border-radius: 999px;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-primary);
+  background: transparent;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .spot-card:hover,
@@ -70,6 +91,76 @@
   transform: translateY(-6px);
   box-shadow: 0 16px 32px rgba(59, 42, 32, 0.18);
   outline: none;
+}
+
+/* カードにマウスを乗せると「詳しく見る」が塗りつぶしに変わる */
+.spot-card:hover::after,
+.spot-card:focus-visible::after {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+/* スクロールでフェードイン（JS が .fade-in を付けたカードだけ適用） */
+.spot-card.fade-in {
+  /* PCの3列グリッドでは左から順に0.15秒ずつ遅らせる */
+  --fade-delay: calc(var(--fade-index, 0) * 0.15s);
+  opacity: 0;
+  translate: 0 32px;
+  transition:
+    opacity 0.7s ease var(--fade-delay, 0s),
+    translate 0.7s ease var(--fade-delay, 0s),
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.spot-card.fade-in.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* PC（901px以上）：下から大きく浮き上がり、ズーム＋傾きを戻しながら弾むように登場 */
+@media (min-width: 901px) {
+  .spot-card.fade-in {
+    --fade-delay: calc(var(--fade-index, 0) * 0.2s);
+    translate: 0 90px;
+    scale: 0.8;
+    /* 左の列は左に、右の列は右に傾けて、扇のように開いて出てくる */
+    rotate: calc((var(--fade-index, 0) - 1) * 8deg);
+    filter: blur(6px);
+    transition:
+      opacity 0.6s ease var(--fade-delay),
+      translate 0.9s cubic-bezier(0.22, 1.4, 0.36, 1) var(--fade-delay),
+      scale 0.9s cubic-bezier(0.22, 1.4, 0.36, 1) var(--fade-delay),
+      rotate 0.9s cubic-bezier(0.22, 1.4, 0.36, 1) var(--fade-delay),
+      filter 0.6s ease var(--fade-delay),
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .spot-card.fade-in.is-visible {
+    translate: 0 0;
+    scale: 1;
+    rotate: 0deg;
+    filter: blur(0);
+  }
+}
+
+/* スライダー表示（900px以下）では遅延なし */
+@media (max-width: 900px) {
+  .spot-card.fade-in {
+    --fade-delay: 0s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spot-card.fade-in {
+    opacity: 1;
+    translate: none;
+    scale: none;
+    rotate: none;
+    filter: none;
+    transition: none;
+  }
 }
 
 /* Spots swiper（900px以下で JS が Swiper を起動したときだけ適用） */
