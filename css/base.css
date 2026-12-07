@@ -38,6 +38,8 @@ a {
 img {
   display: block;
   max-width: 100%;
+  /* HTMLのwidth/height属性（縦横比の予約用）で縦に伸びないようにする */
+  height: auto;
 }
 
 
