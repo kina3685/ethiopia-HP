@@ -75,11 +75,75 @@
   outline: none;
 }
 
+/* User comment */
+.agency-comment {
+  position: relative;
+  margin-top: 24px;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-left: 6px solid var(--color-primary);
+  border-radius: var(--radius-card);
+  box-shadow: 0 12px 28px rgba(59, 42, 32, 0.1);
+  padding: 28px 36px;
+}
+
+.agency-comment__header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.agency-comment__avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.agency-comment__label {
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  margin: 0 0 2px;
+}
+
+.agency-comment__name {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.agency-comment__text {
+  font-size: 13px;
+  color: var(--color-text-soft);
+  line-height: 1.8;
+}
+
+.agency-comment__text p {
+  margin: 0 0 10px;
+}
+
+.agency-comment__text .agency-comment__note {
+  font-size: 11px;
+  margin: 14px 0 0;
+}
+
 @media (max-width: 600px) {
   .agency-card {
     flex-direction: column;
     text-align: center;
     padding: 28px 24px;
+  }
+
+  .agency-comment {
+    padding: 24px;
   }
 }
 
