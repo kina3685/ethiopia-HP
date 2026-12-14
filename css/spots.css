@@ -69,9 +69,8 @@
   margin: 10px 20px 16px;
 }
 
-/* クリックでポップアップが開くことを伝える「詳しく見る」ボタン（HTMLの追加なし） */
-.spot-card::after {
-  content: "詳しく見る  ›";
+/* クリックでポップアップが開くことを伝える「詳しく見る」ボタン（文字は翻訳されるよう HTML の span に書く） */
+.spot-card__more {
   white-space: pre;
   align-self: flex-start;
   margin: auto 20px 22px;
@@ -94,8 +93,8 @@
 }
 
 /* カードにマウスを乗せると「詳しく見る」が塗りつぶしに変わる */
-.spot-card:hover::after,
-.spot-card:focus-visible::after {
+.spot-card:hover .spot-card__more,
+.spot-card:focus-visible .spot-card__more {
   background: var(--color-primary);
   color: #fff;
 }

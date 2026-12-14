@@ -53,9 +53,8 @@
   margin: 10px 20px 16px;
 }
 
-/* クリックで記事ページへ移動することを伝える「記事を読む」ボタン（HTMLの追加なし） */
-.recommend-card::after {
-  content: "記事を読む  ›";
+/* クリックで記事ページへ移動することを伝える「記事を読む」ボタン（文字は翻訳されるよう HTML の span に書く） */
+.recommend-card__more {
   white-space: pre;
   display: inline-block;
   margin: 0 20px 24px;
@@ -69,8 +68,8 @@
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.recommend-card:hover::after,
-.recommend-card:focus-visible::after {
+.recommend-card:hover .recommend-card__more,
+.recommend-card:focus-visible .recommend-card__more {
   background: var(--color-primary);
   color: #fff;
 }

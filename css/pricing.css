@@ -57,9 +57,8 @@
   outline-offset: 2px;
 }
 
-/* クリックでポップアップが開くことを伝える「詳しく見る」ボタン（HTMLの追加なし） */
-.price-card::after {
-  content: "詳しく見る  ›";
+/* クリックでポップアップが開くことを伝える「詳しく見る」ボタン（文字は翻訳されるよう HTML の span に書く） */
+.price-card__more {
   white-space: pre;
   align-self: flex-start;
   margin-top: auto;
@@ -73,8 +72,8 @@
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.price-card:hover::after,
-.price-card:focus-visible::after {
+.price-card:hover .price-card__more,
+.price-card:focus-visible .price-card__more {
   background: var(--color-primary);
   color: #fff;
 }
