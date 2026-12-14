@@ -127,13 +127,57 @@
 }
 
 .agency-comment__text p {
-  margin: 0 0 10px;
+  margin: 0;
 }
 
-.agency-comment__text .agency-comment__note {
-  font-size: 11px;
-  margin: 14px 0 0;
+.agency-comment__text a {
+  color: #2d6fc1;
+  text-decoration: underline;
 }
+
+/* 「続きを読む」：閉じている間は最初の5行ほどだけ見せ、下端をぼかす */
+.agency-comment__text.is-collapsed {
+  position: relative;
+  max-height: 9em;
+  overflow: hidden;
+}
+
+.agency-comment__text.is-collapsed::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3.6em;
+  background: linear-gradient(rgba(255, 250, 242, 0), var(--color-bg-card));
+}
+
+.agency-comment__more {
+  display: block;
+  margin: 14px auto 0;
+  padding: 8px 22px;
+  border: 1.5px solid var(--color-primary);
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-primary);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.agency-comment__more[hidden] {
+  display: none;
+}
+
+.agency-comment__more:hover,
+.agency-comment__more:focus-visible {
+  background: var(--color-primary);
+  color: #fff;
+  outline: none;
+}
+
 
 @media (max-width: 600px) {
   .agency-card {

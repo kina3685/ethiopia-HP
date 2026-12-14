@@ -102,6 +102,28 @@
     toggleSpotsSwiper();
   }
 
+  // 利用者のコメント：長い文章は「続きを読む」で開閉する
+  // JavaScript が動かない環境では、閉じずに全文がそのまま表示される
+  const commentText = document.getElementById("agencyCommentText");
+  const commentMore = document.getElementById("agencyCommentMore");
+  if (commentText && commentMore) {
+    commentText.classList.add("is-collapsed");
+    // 閉じても隠れる部分がないほど短い文章なら、ボタンは出さない
+    if (commentText.scrollHeight > commentText.clientHeight) {
+      commentMore.hidden = false;
+      commentMore.addEventListener("click", () => {
+        const isCollapsed = commentText.classList.toggle("is-collapsed");
+        commentMore.setAttribute("aria-expanded", String(!isCollapsed));
+        commentMore.textContent = isCollapsed ? "続きを読む" : "閉じる";
+        if (isCollapsed) {
+          commentText.closest(".agency-comment").scrollIntoView({ block: "nearest" });
+        }
+      });
+    } else {
+      commentText.classList.remove("is-collapsed");
+    }
+  }
+
   const navToggle = document.getElementById("navToggle");
   const siteNav = document.getElementById("siteNav");
 
