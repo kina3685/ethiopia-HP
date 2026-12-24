@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ethiopia-hp.naoto-0507.workers.dev/sitemap.xml
