@@ -24,10 +24,9 @@
     });
   }
 
-  // 観光名所カード・ツアー料金カード：画面に入ったらフェードイン
+  // 観光名所カード：画面に入ったらフェードイン
   const fadeGroups = [
     document.querySelectorAll("#spots .spot-card"),
-    document.querySelectorAll("#pricing .price-card"),
   ];
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if ("IntersectionObserver" in window && !reduceMotion) {
@@ -333,47 +332,6 @@
   });
 
   cards.forEach((card) => bindTrigger(card, spotModalController.open));
-
-  const planModal = document.getElementById("planModal");
-  const planModalBadge = document.getElementById("planModalBadge");
-  const planModalTitle = document.getElementById("planModalTitle");
-  const planModalPrice = document.getElementById("planModalPrice");
-  const planModalFeatures = document.getElementById("planModalFeatures");
-  const planModalClose = document.getElementById("planModalClose");
-  const planCards = document.querySelectorAll(".price-card");
-
-  if (planCards.length && planModal) {
-    const planModalController = createModalController(planModal, planModalClose, {
-      onOpen(card) {
-        const badge = card.querySelector(".price-card__badge");
-        const name = card.querySelector(".price-card__name");
-        const amount = card.querySelector(".price-card__amount");
-        const unit = card.querySelector(".price-card__unit");
-        const features = card.querySelectorAll(".price-card__features li");
-
-        planModalBadge.textContent = badge ? badge.textContent : "";
-        planModalTitle.textContent = name ? name.textContent : "";
-        planModalPrice.innerHTML = "";
-        if (amount) {
-          planModalPrice.appendChild(document.createTextNode(amount.textContent));
-        }
-        if (unit) {
-          const unitSpan = document.createElement("span");
-          unitSpan.textContent = unit.textContent;
-          planModalPrice.appendChild(unitSpan);
-        }
-
-        planModalFeatures.innerHTML = "";
-        features.forEach((li) => {
-          const item = document.createElement("li");
-          item.innerHTML = li.innerHTML;
-          planModalFeatures.appendChild(item);
-        });
-      },
-    });
-
-    planCards.forEach((card) => bindTrigger(card, planModalController.open));
-  }
 
   function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) {
