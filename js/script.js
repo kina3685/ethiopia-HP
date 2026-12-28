@@ -101,6 +101,67 @@
     toggleSpotsSwiper();
   }
 
+  // ツアー料金表：スマホ（700px以下）では横スライドになるので、矢印とページ送りの点で操作できるようにする
+  const tourTrack = document.querySelector("#pricing .tour-table tbody");
+  const tourPrev = document.querySelector("#pricing .tour-nav--prev");
+  const tourNext = document.querySelector("#pricing .tour-nav--next");
+  const tourPagination = document.querySelector("#pricing .tour-pagination");
+  if (tourTrack && tourPrev && tourNext && tourPagination) {
+    const tourSlides = Array.from(tourTrack.rows);
+    const tourDots = tourSlides.map((row, index) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "tour-pagination__dot";
+      const name = row.querySelector(".tour-table__name");
+      dot.setAttribute("aria-label", name ? name.textContent : `${index + 1}番目のツアー`);
+      dot.addEventListener("click", () => scrollToTour(index));
+      tourPagination.appendChild(dot);
+      return dot;
+    });
+    let tourIndex = 0;
+
+    // 指定したカードが中央に来るまで横にスクロールする
+    function scrollToTour(index) {
+      const target = tourSlides[Math.max(0, Math.min(index, tourSlides.length - 1))];
+      const trackRect = tourTrack.getBoundingClientRect();
+      const slideRect = target.getBoundingClientRect();
+      const left =
+        tourTrack.scrollLeft + (slideRect.left - trackRect.left) - (trackRect.width - slideRect.width) / 2;
+      tourTrack.scrollTo({ left, behavior: reduceMotion ? "auto" : "smooth" });
+    }
+
+    // 中央にいちばん近いカードを「表示中」として、点と矢印を更新する
+    function updateTourNav() {
+      const trackRect = tourTrack.getBoundingClientRect();
+      const center = trackRect.left + trackRect.width / 2;
+      let nearest = 0;
+      let nearestDistance = Infinity;
+      tourSlides.forEach((row, index) => {
+        const rect = row.getBoundingClientRect();
+        const distance = Math.abs(rect.left + rect.width / 2 - center);
+        if (distance < nearestDistance) {
+          nearestDistance = distance;
+          nearest = index;
+        }
+      });
+      tourIndex = nearest;
+      tourDots.forEach((dot, index) => dot.setAttribute("aria-current", index === nearest ? "true" : "false"));
+      tourPrev.classList.toggle("is-disabled", nearest === 0);
+      tourNext.classList.toggle("is-disabled", nearest === tourSlides.length - 1);
+    }
+
+    tourPrev.addEventListener("click", () => scrollToTour(tourIndex - 1));
+    tourNext.addEventListener("click", () => scrollToTour(tourIndex + 1));
+
+    let tourScrollFrame = 0;
+    tourTrack.addEventListener("scroll", () => {
+      cancelAnimationFrame(tourScrollFrame);
+      tourScrollFrame = requestAnimationFrame(updateTourNav);
+    }, { passive: true });
+    window.addEventListener("resize", updateTourNav);
+    updateTourNav();
+  }
+
   // 利用者のコメント：長い文章は「続きを読む」で開閉する
   // JavaScript が動かない環境では、閉じずに全文がそのまま表示される
   const commentText = document.getElementById("agencyCommentText");

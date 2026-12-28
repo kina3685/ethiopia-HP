@@ -109,6 +109,12 @@
   white-space: nowrap;
 }
 
+/* 横スライドの矢印とページ送りの点（スマホのときだけ表示） */
+.tour-nav,
+.tour-pagination {
+  display: none;
+}
+
 /* 注記 */
 .tour-prices__notes {
   margin: 20px 0 48px;
@@ -174,20 +180,39 @@
   }
 
   .tour-table,
-  .tour-table tbody,
   .tour-table tr,
   .tour-table th,
   .tour-table td {
     display: block;
   }
 
+  /* カードを横一列に並べ、スワイプで1枚ずつ止まるようにする
+     表示中のカードを中央に置き、左右に前後のカードを少し見せる */
+  .tour-table tbody {
+    --slide-gutter: 24px;
+    display: flex;
+    gap: 14px;
+    margin: 0 calc(var(--slide-gutter) * -1);
+    padding: 4px var(--slide-gutter) 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .tour-table tbody::-webkit-scrollbar {
+    display: none;
+  }
+
   .tour-table tbody tr,
   .tour-table tbody tr:nth-child(even) {
+    flex: 0 0 86%;
+    scroll-snap-align: center;
     background: var(--color-bg-card);
     border: 1px solid var(--color-border);
     border-radius: 16px;
     box-shadow: 0 6px 16px rgba(59, 42, 32, 0.06);
-    margin-bottom: 16px;
     padding: 4px 18px 10px;
   }
 
@@ -214,7 +239,87 @@
     color: var(--color-text-soft);
   }
 
+  .tour-table-wrap {
+    position: relative;
+  }
+
+  /* 矢印：観光名所のスライダーと同じ見た目 */
+  .tour-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 50%;
+    z-index: 5;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(251, 243, 231, 0.92);
+    box-shadow: 0 4px 12px rgba(59, 42, 32, 0.25);
+    transform: translateY(-50%);
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .tour-nav--prev { left: -6px; }
+  .tour-nav--next { right: -6px; }
+
+  .tour-nav::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-top: 3px solid var(--color-primary);
+    border-right: 3px solid var(--color-primary);
+  }
+
+  .tour-nav--next::before { transform: translateX(-2px) rotate(45deg); }
+  .tour-nav--prev::before { transform: translateX(2px) rotate(-135deg); }
+
+  .tour-nav:active {
+    transform: translateY(-50%) scale(0.92);
+  }
+
+  /* 端まで来たら、その方向の矢印を隠す */
+  .tour-nav.is-disabled {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* ページ送りの点 */
+  .tour-pagination {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .tour-pagination__dot {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: var(--color-primary);
+    opacity: 0.3;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+  }
+
+  .tour-pagination__dot[aria-current="true"] {
+    opacity: 1;
+  }
+
   .tour-includes {
     grid-template-columns: 1fr;
+  }
+}
+
+/* 600px以下はセクションの左右の余白が16pxになるので合わせる */
+@media (max-width: 600px) {
+  .tour-table tbody {
+    --slide-gutter: 16px;
   }
 }
